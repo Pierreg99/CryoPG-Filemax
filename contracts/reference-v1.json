@@ -1,0 +1,10 @@
+{
+  "contract_version": "1.0",
+  "profile": "python-readonly-reference",
+  "operations": ["list", "search"],
+  "limits": {"results_min": 1, "results_max": 10000, "scan_min": 1, "scan_max": 100000},
+  "entry": {"required": ["path", "kind", "size", "modified_ns"], "kinds": ["directory", "file", "symlink", "other"], "file_size_unit": "bytes", "timestamp_unit": "nanoseconds since Unix epoch"},
+  "search": {"required": ["matches", "scanned", "complete"], "matching": "Unicode casefold substring of basename", "ordering": "unspecified", "limit_reached": "incomplete"},
+  "fixtures": {"files": {"docs/ReadMe.txt": "hello", "docs/Straße.txt": "abc", "empty.bin": ""}, "directories": ["docs", "vacant"], "queries": [{"query": "README", "expected": ["docs/ReadMe.txt"]}, {"query": "STRASSE", "expected": ["docs/Straße.txt"]}, {"query": "missing", "expected": []}, {"query": ".txt", "expected": ["docs/ReadMe.txt", "docs/Straße.txt"]}]},
+  "excluded": ["production sandbox", "write operations", "native Rust parity", "platform-wide permission parity", "snapshot consistency"]
+}

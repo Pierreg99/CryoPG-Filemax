@@ -1,0 +1,1099 @@
+[
+  {
+    "id": "001",
+    "group": "Foundation",
+    "task": "Inventory repository and pin source SHA",
+    "acceptance": "Remote tree and SHA recorded",
+    "status": "PASS",
+    "evidence": "Remote initial SHA and README-only tree recorded in engineering-status.md",
+    "depends_on": []
+  },
+  {
+    "id": "002",
+    "group": "Foundation",
+    "task": "Replay Python reference regression",
+    "acceptance": "All original tests pass",
+    "status": "PASS",
+    "evidence": "Local 41-test regression, scoped reference evidence in engineering-status.md",
+    "depends_on": []
+  },
+  {
+    "id": "003",
+    "group": "Foundation",
+    "task": "Define contract version and compatibility policy",
+    "acceptance": "Versioned reference profile and compatibility policy locally reviewed; shared fixture tests pass; production parity excluded",
+    "status": "PASS",
+    "evidence": "Local 41-test regression, scoped reference evidence in engineering-status.md",
+    "depends_on": [
+      "002"
+    ]
+  },
+  {
+    "id": "004",
+    "group": "Foundation",
+    "task": "Document threat model",
+    "acceptance": "Independent review of trust boundaries",
+    "status": "BLOCKED",
+    "evidence": "Independent reviewer unavailable",
+    "depends_on": [
+      "003"
+    ]
+  },
+  {
+    "id": "005",
+    "group": "Foundation",
+    "task": "Set up reproducible Rust toolchain",
+    "acceptance": "Pinned rustc and cargo versions execute",
+    "status": "BLOCKED",
+    "evidence": "Native Rust execution not yet observed",
+    "depends_on": [
+      "004"
+    ]
+  },
+  {
+    "id": "006",
+    "group": "Foundation",
+    "task": "Build Rust core offline",
+    "acceptance": "cargo build --locked --offline succeeds",
+    "status": "BLOCKED",
+    "evidence": "Native Rust execution not yet observed",
+    "depends_on": [
+      "005"
+    ]
+  },
+  {
+    "id": "007",
+    "group": "Foundation",
+    "task": "Run Rust regression",
+    "acceptance": "cargo test --locked succeeds",
+    "status": "BLOCKED",
+    "evidence": "Native Rust execution not yet observed",
+    "depends_on": [
+      "006"
+    ]
+  },
+  {
+    "id": "008",
+    "group": "Foundation",
+    "task": "Set up CI matrix",
+    "acceptance": "Windows Linux macOS jobs run",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "007"
+    ]
+  },
+  {
+    "id": "009",
+    "group": "Foundation",
+    "task": "Define baseline performance fixtures",
+    "acceptance": "Repeatable fixture and metrics captured",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "008"
+    ]
+  },
+  {
+    "id": "010",
+    "group": "Foundation",
+    "task": "Foundation acceptance",
+    "acceptance": "All preceding gates accepted",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "009"
+    ]
+  },
+  {
+    "id": "011",
+    "group": "Universal File Core",
+    "task": "Root-relative navigation",
+    "acceptance": "Negative traversal tests on each host",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "010"
+    ]
+  },
+  {
+    "id": "012",
+    "group": "Universal File Core",
+    "task": "Metadata contract",
+    "acceptance": "Timestamp and size parity tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "011"
+    ]
+  },
+  {
+    "id": "013",
+    "group": "Universal File Core",
+    "task": "Unicode matching",
+    "acceptance": "Shared Unicode fixture parity",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "012"
+    ]
+  },
+  {
+    "id": "014",
+    "group": "Universal File Core",
+    "task": "Bounded search",
+    "acceptance": "Limit and cancellation tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "013"
+    ]
+  },
+  {
+    "id": "015",
+    "group": "Universal File Core",
+    "task": "Virtual filesystem interface",
+    "acceptance": "Provider conformance tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "014"
+    ]
+  },
+  {
+    "id": "016",
+    "group": "Universal File Core",
+    "task": "Streaming copy",
+    "acceptance": "Byte equality and failure cleanup",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "015"
+    ]
+  },
+  {
+    "id": "017",
+    "group": "Universal File Core",
+    "task": "Move and rename",
+    "acceptance": "Cross-volume and collision tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "016"
+    ]
+  },
+  {
+    "id": "018",
+    "group": "Universal File Core",
+    "task": "Deletion and trash",
+    "acceptance": "Explicit confirmation and restoration tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "017"
+    ]
+  },
+  {
+    "id": "019",
+    "group": "Universal File Core",
+    "task": "Undo journal",
+    "acceptance": "Crash recovery tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "018"
+    ]
+  },
+  {
+    "id": "020",
+    "group": "Universal File Core",
+    "task": "File Core acceptance",
+    "acceptance": "Full cross-platform core regression",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "019"
+    ]
+  },
+  {
+    "id": "021",
+    "group": "Platform adapters",
+    "task": "Linux descriptor reference adapter",
+    "acceptance": "Local Linux symlink replacement and FD tests; production integration is 022 and 062",
+    "status": "PASS",
+    "evidence": "Local 41-test regression, scoped reference evidence in engineering-status.md",
+    "depends_on": [
+      "002"
+    ]
+  },
+  {
+    "id": "022",
+    "group": "Platform adapters",
+    "task": "Linux native Rust integration",
+    "acceptance": "Native Rust adapter test suite",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "020",
+      "021"
+    ]
+  },
+  {
+    "id": "023",
+    "group": "Platform adapters",
+    "task": "Windows reparse-point adapter",
+    "acceptance": "Junction and reparse-point negative tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "022"
+    ]
+  },
+  {
+    "id": "024",
+    "group": "Platform adapters",
+    "task": "macOS security-scoped access",
+    "acceptance": "Native sandbox integration tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "023"
+    ]
+  },
+  {
+    "id": "025",
+    "group": "Platform adapters",
+    "task": "Android SAF adapter",
+    "acceptance": "Emulator document tree permissions",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "024"
+    ]
+  },
+  {
+    "id": "026",
+    "group": "Platform adapters",
+    "task": "Android physical devices",
+    "acceptance": "Physical device functional tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "025"
+    ]
+  },
+  {
+    "id": "027",
+    "group": "Platform adapters",
+    "task": "iOS document access",
+    "acceptance": "Simulator and device authorization tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "026"
+    ]
+  },
+  {
+    "id": "028",
+    "group": "Platform adapters",
+    "task": "Web File System Access",
+    "acceptance": "Supported browser permission tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "027"
+    ]
+  },
+  {
+    "id": "029",
+    "group": "Platform adapters",
+    "task": "BSD and ARM64 adapters",
+    "acceptance": "Native target builds and smoke tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "028"
+    ]
+  },
+  {
+    "id": "030",
+    "group": "Platform adapters",
+    "task": "Adapter acceptance",
+    "acceptance": "Platform-specific limits published",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "029"
+    ]
+  },
+  {
+    "id": "031",
+    "group": "Studio",
+    "task": "Design tokens",
+    "acceptance": "Contrast and theme checks",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "030"
+    ]
+  },
+  {
+    "id": "032",
+    "group": "Studio",
+    "task": "Explorer shell",
+    "acceptance": "Native window and navigation smoke tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "031"
+    ]
+  },
+  {
+    "id": "033",
+    "group": "Studio",
+    "task": "Multi-panel layout",
+    "acceptance": "Independent panel state tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "032"
+    ]
+  },
+  {
+    "id": "034",
+    "group": "Studio",
+    "task": "Tabs and history",
+    "acceptance": "Session recovery tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "033"
+    ]
+  },
+  {
+    "id": "035",
+    "group": "Studio",
+    "task": "Tree and breadcrumbs",
+    "acceptance": "Keyboard navigation tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "034"
+    ]
+  },
+  {
+    "id": "036",
+    "group": "Studio",
+    "task": "Inspector",
+    "acceptance": "Metadata rendering tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "035"
+    ]
+  },
+  {
+    "id": "037",
+    "group": "Studio",
+    "task": "Drag and drop",
+    "acceptance": "Native interaction tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "036"
+    ]
+  },
+  {
+    "id": "038",
+    "group": "Studio",
+    "task": "Accessibility",
+    "acceptance": "Screen reader and keyboard verification",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "037"
+    ]
+  },
+  {
+    "id": "039",
+    "group": "Studio",
+    "task": "Settings persistence",
+    "acceptance": "Migration and reset tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "038"
+    ]
+  },
+  {
+    "id": "040",
+    "group": "Studio",
+    "task": "Studio acceptance",
+    "acceptance": "End-to-end navigation suite",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "039"
+    ]
+  },
+  {
+    "id": "041",
+    "group": "Search and preview",
+    "task": "Search index",
+    "acceptance": "Incremental index correctness",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "040"
+    ]
+  },
+  {
+    "id": "042",
+    "group": "Search and preview",
+    "task": "Full-text search",
+    "acceptance": "Query and Unicode fixtures",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "041"
+    ]
+  },
+  {
+    "id": "043",
+    "group": "Search and preview",
+    "task": "Regex search",
+    "acceptance": "Resource limit and timeout tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "042"
+    ]
+  },
+  {
+    "id": "044",
+    "group": "Search and preview",
+    "task": "Image preview",
+    "acceptance": "Malformed image tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "043"
+    ]
+  },
+  {
+    "id": "045",
+    "group": "Search and preview",
+    "task": "PDF and document preview",
+    "acceptance": "Isolated parser and fixture tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "044"
+    ]
+  },
+  {
+    "id": "046",
+    "group": "Search and preview",
+    "task": "Media preview",
+    "acceptance": "Supported codec and limit tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "045"
+    ]
+  },
+  {
+    "id": "047",
+    "group": "Search and preview",
+    "task": "ZIP support",
+    "acceptance": "Traversal and bomb rejection tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "046"
+    ]
+  },
+  {
+    "id": "048",
+    "group": "Search and preview",
+    "task": "TAR and GZIP support",
+    "acceptance": "Link and expansion limit tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "047"
+    ]
+  },
+  {
+    "id": "049",
+    "group": "Search and preview",
+    "task": "7z and RAR reader",
+    "acceptance": "Native codec fixture tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "048"
+    ]
+  },
+  {
+    "id": "050",
+    "group": "Search and preview",
+    "task": "Preview acceptance",
+    "acceptance": "Parser isolation and regression",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "049"
+    ]
+  },
+  {
+    "id": "051",
+    "group": "Network and sync",
+    "task": "SFTP adapter",
+    "acceptance": "Host-key and transfer tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "050"
+    ]
+  },
+  {
+    "id": "052",
+    "group": "Network and sync",
+    "task": "SMB adapter",
+    "acceptance": "Authenticated integration tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "051"
+    ]
+  },
+  {
+    "id": "053",
+    "group": "Network and sync",
+    "task": "WebDAV adapter",
+    "acceptance": "TLS and conflict tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "052"
+    ]
+  },
+  {
+    "id": "054",
+    "group": "Network and sync",
+    "task": "NFS adapter",
+    "acceptance": "Mount authorization checks",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "053"
+    ]
+  },
+  {
+    "id": "055",
+    "group": "Network and sync",
+    "task": "FTP adapter",
+    "acceptance": "Explicit insecure-mode policy and test",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "054"
+    ]
+  },
+  {
+    "id": "056",
+    "group": "Network and sync",
+    "task": "Google Drive adapter",
+    "acceptance": "Authorized test account integration",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "055"
+    ]
+  },
+  {
+    "id": "057",
+    "group": "Network and sync",
+    "task": "OneDrive and Dropbox adapters",
+    "acceptance": "Authorized test accounts integration",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "056"
+    ]
+  },
+  {
+    "id": "058",
+    "group": "Network and sync",
+    "task": "S3 adapter",
+    "acceptance": "Scoped credentials and mock/live checks",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "057"
+    ]
+  },
+  {
+    "id": "059",
+    "group": "Network and sync",
+    "task": "Sync journal",
+    "acceptance": "Conflict and crash recovery tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "058"
+    ]
+  },
+  {
+    "id": "060",
+    "group": "Network and sync",
+    "task": "Network acceptance",
+    "acceptance": "Real authorized endpoint tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "059"
+    ]
+  },
+  {
+    "id": "061",
+    "group": "Security and backup",
+    "task": "Permission policy",
+    "acceptance": "Deny-by-default contract tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "060"
+    ]
+  },
+  {
+    "id": "062",
+    "group": "Security and backup",
+    "task": "Race-resistant traversal",
+    "acceptance": "Native race and mount boundary tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "061"
+    ]
+  },
+  {
+    "id": "063",
+    "group": "Security and backup",
+    "task": "Secrets storage",
+    "acceptance": "OS keychain integration",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "062"
+    ]
+  },
+  {
+    "id": "064",
+    "group": "Security and backup",
+    "task": "Encryption",
+    "acceptance": "Known-answer and tamper tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "063"
+    ]
+  },
+  {
+    "id": "065",
+    "group": "Security and backup",
+    "task": "Integrity hashing",
+    "acceptance": "Known-answer streaming tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "064"
+    ]
+  },
+  {
+    "id": "066",
+    "group": "Security and backup",
+    "task": "Backup snapshots",
+    "acceptance": "Version and restore tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "065"
+    ]
+  },
+  {
+    "id": "067",
+    "group": "Security and backup",
+    "task": "Resource isolation",
+    "acceptance": "Process and filesystem resource probes",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "066"
+    ]
+  },
+  {
+    "id": "068",
+    "group": "Security and backup",
+    "task": "Audit log",
+    "acceptance": "Redaction and tamper detection tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "067"
+    ]
+  },
+  {
+    "id": "069",
+    "group": "Security and backup",
+    "task": "Supply-chain security",
+    "acceptance": "Dependency lock SBOM and audit",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "068"
+    ]
+  },
+  {
+    "id": "070",
+    "group": "Security and backup",
+    "task": "Security acceptance",
+    "acceptance": "Independent threat-model review",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "069"
+    ]
+  },
+  {
+    "id": "071",
+    "group": "AI and automation",
+    "task": "Local semantic index",
+    "acceptance": "Offline fixture relevance tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "070"
+    ]
+  },
+  {
+    "id": "072",
+    "group": "AI and automation",
+    "task": "Duplicate detection",
+    "acceptance": "Hash and collision fixtures",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "071"
+    ]
+  },
+  {
+    "id": "073",
+    "group": "AI and automation",
+    "task": "Classification",
+    "acceptance": "Reproducible labeled dataset",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "072"
+    ]
+  },
+  {
+    "id": "074",
+    "group": "AI and automation",
+    "task": "Assistant proposals",
+    "acceptance": "No mutation without approval tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "073"
+    ]
+  },
+  {
+    "id": "075",
+    "group": "AI and automation",
+    "task": "Automation rules",
+    "acceptance": "Deterministic dry-run tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "074"
+    ]
+  },
+  {
+    "id": "076",
+    "group": "AI and automation",
+    "task": "Workflow builder",
+    "acceptance": "Validation and cycle rejection tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "075"
+    ]
+  },
+  {
+    "id": "077",
+    "group": "AI and automation",
+    "task": "Batch operations",
+    "acceptance": "Bounded execution and rollback tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "076"
+    ]
+  },
+  {
+    "id": "078",
+    "group": "AI and automation",
+    "task": "Provider gateway",
+    "acceptance": "Opt-in spend and privacy tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "077"
+    ]
+  },
+  {
+    "id": "079",
+    "group": "AI and automation",
+    "task": "Agent permissions",
+    "acceptance": "Least-privilege negative tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "078"
+    ]
+  },
+  {
+    "id": "080",
+    "group": "AI and automation",
+    "task": "Automation acceptance",
+    "acceptance": "Budget and permission gates",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "079"
+    ]
+  },
+  {
+    "id": "081",
+    "group": "SDK and plugins",
+    "task": "Versioned SDK",
+    "acceptance": "Compatibility contract tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "080"
+    ]
+  },
+  {
+    "id": "082",
+    "group": "SDK and plugins",
+    "task": "Plugin manifest",
+    "acceptance": "Schema and validation tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "081"
+    ]
+  },
+  {
+    "id": "083",
+    "group": "SDK and plugins",
+    "task": "Plugin capability policy",
+    "acceptance": "Unapproved permission rejection",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "082"
+    ]
+  },
+  {
+    "id": "084",
+    "group": "SDK and plugins",
+    "task": "Plugin runtime isolation",
+    "acceptance": "Native sandbox escape negative tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "083"
+    ]
+  },
+  {
+    "id": "085",
+    "group": "SDK and plugins",
+    "task": "Rust SDK packaging",
+    "acceptance": "Install and sample build",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "084"
+    ]
+  },
+  {
+    "id": "086",
+    "group": "SDK and plugins",
+    "task": "TypeScript SDK",
+    "acceptance": "Package install and contract tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "085"
+    ]
+  },
+  {
+    "id": "087",
+    "group": "SDK and plugins",
+    "task": "Mobile SDK",
+    "acceptance": "Android and iOS sample tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "086"
+    ]
+  },
+  {
+    "id": "088",
+    "group": "SDK and plugins",
+    "task": "Registry",
+    "acceptance": "Signed manifest and revocation tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "087"
+    ]
+  },
+  {
+    "id": "089",
+    "group": "SDK and plugins",
+    "task": "Marketplace UI",
+    "acceptance": "Consent and verification tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "088"
+    ]
+  },
+  {
+    "id": "090",
+    "group": "SDK and plugins",
+    "task": "Plugin acceptance",
+    "acceptance": "Independent integration review",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "089"
+    ]
+  },
+  {
+    "id": "091",
+    "group": "Release",
+    "task": "Windows packages",
+    "acceptance": "Install upgrade uninstall tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "090"
+    ]
+  },
+  {
+    "id": "092",
+    "group": "Release",
+    "task": "Linux packages",
+    "acceptance": "Target distribution install tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "091"
+    ]
+  },
+  {
+    "id": "093",
+    "group": "Release",
+    "task": "macOS package",
+    "acceptance": "Signed native install test",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "092"
+    ]
+  },
+  {
+    "id": "094",
+    "group": "Release",
+    "task": "Android APK/AAB",
+    "acceptance": "Emulator and physical install",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "093"
+    ]
+  },
+  {
+    "id": "095",
+    "group": "Release",
+    "task": "iOS distribution",
+    "acceptance": "Authorized signing and install",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "094"
+    ]
+  },
+  {
+    "id": "096",
+    "group": "Release",
+    "task": "Web PWA and server image",
+    "acceptance": "Browser and container smoke tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "095"
+    ]
+  },
+  {
+    "id": "097",
+    "group": "Release",
+    "task": "Update and rollback",
+    "acceptance": "Signature and downgrade tests",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "096"
+    ]
+  },
+  {
+    "id": "098",
+    "group": "Release",
+    "task": "DE/EN masterclass",
+    "acceptance": "Examples and links verified",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "097"
+    ]
+  },
+  {
+    "id": "099",
+    "group": "Release",
+    "task": "Release security and SBOM",
+    "acceptance": "Independent release review",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "098"
+    ]
+  },
+  {
+    "id": "100",
+    "group": "Release",
+    "task": "Final production acceptance",
+    "acceptance": "All required platform gates passed",
+    "status": "NOT_RUN",
+    "evidence": "",
+    "depends_on": [
+      "099"
+    ]
+  }
+]
